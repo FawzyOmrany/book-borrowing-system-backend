@@ -4,6 +4,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -18,9 +20,11 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
-        'email',
+        'username',
+        'phon_number',
         'password',
+        'role' , 
+        'avatar_url' ,
     ];
 
     /**
@@ -39,7 +43,21 @@ class User extends Authenticatable
      * @var array<string, string>
      */
     protected $casts = [
-        'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    // a user can place many orders 
+    public function orders(): HasMany {
+        return $this->hasMany(Order::class ) ; 
+    }
+
+    // a user can receive many notifications 
+    public function notifications() :HasMany {
+        return $this->hasMany(Notification::class )  ;
+    }
+
+    // the user favorite books 
+    public function favoriteBooks () :BelongsToMany {
+        return $this->belongsToMany(Favorite::class ) ; 
+    }
 }

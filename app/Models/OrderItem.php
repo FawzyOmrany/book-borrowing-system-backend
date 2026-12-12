@@ -16,14 +16,16 @@ class OrderItem extends Model
         'quantity',
         'unit_price',
         'return_date',
-        'returned',
+        'is_returned',
+
         
     ];
 
     protected $casts =  [
             'quantity' => 'integer',
-            'return_date' => 'datetime',
+            'return_date' => 'date',
             'returned' => 'boolean',
+            'returned_at' => 'datetime',
             
         ];
     

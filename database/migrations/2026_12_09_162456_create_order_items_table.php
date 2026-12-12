@@ -13,12 +13,13 @@ return new class extends Migration
     {
         Schema::create('order_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('order_id')->constrained('orders')->restrictOnDelete(); 
+            $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete(); 
             $table->foreignId('book_id')->constrained('books')->restrictOnDelete() ; 
             $table->unsignedInteger('quantity') ; 
             $table->decimal('unit_price' , 8 , 2)->unsigned() ; 
-            $table->timestamp('return_date') ; 
-            $table->boolean('returned')->default(false)  ; 
+            $table->time('return_date') ; 
+            $table->boolean('is_returned')->default(false)  ; 
+            $table->timestamp('returned_at')->nullable() ; 
             $table->unique(['order_id' , 'book_id']) ; 
             $table->timestamps(); 
         });

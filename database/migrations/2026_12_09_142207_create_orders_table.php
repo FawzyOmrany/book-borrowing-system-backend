@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->restrictOnDelete() ; 
-            $table->enum('order_status',['preparing','sent','received'])->default('preparing') ; 
-            $table->enum('payment_status', ['unpaid', 'paid'])->default('unpaid'); 
-            $table->enum('payment_method',['sham_cash','syriatel_cash']) ; 
+            $table->enum('order_status',['Preparing','Sent','Received'])->default('Preparing') ; 
+            $table->enum('payment_status', ['Unpaid', 'Paid'])->default('Unpaid'); 
+            $table->enum('payment_method',['Sham_cash','Syriatel_cash']) ; 
             $table->text('payment_details')->nullable() ;
             $table->text('location') ; 
             $table->decimal('total_price' , 8 , 2 )->unsigned() ; 

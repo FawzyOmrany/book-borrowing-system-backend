@@ -19,12 +19,10 @@ class Notification extends Model
         'is_read',
     ];
 
-    protected function casts(): array
-    {
-        return [
+        protected $casts =  [
             'is_read' => 'boolean',
-        ];
-    }
+        ] ; 
+    
 
     // Recipient user
     public function user(): BelongsTo

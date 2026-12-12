@@ -21,7 +21,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'username',
-        'phon_number',
+        'phone_number',
         'password',
         'role' , 
         'avatar_url' ,
@@ -58,6 +58,6 @@ class User extends Authenticatable
 
     // the user favorite books 
     public function favoriteBooks () :BelongsToMany {
-        return $this->belongsToMany(Favorite::class ) ; 
+        return $this->belongsToMany(Book::class )->withTimestamps(); 
     }
 }

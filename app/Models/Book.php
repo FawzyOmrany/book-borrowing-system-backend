@@ -16,6 +16,7 @@ class Book extends Model
         'title' ,
         'category_id' ,
         'author' , 
+        'pages' , 
         'available_quantity' , 
         'price' , 
         'borrow_days' , 
@@ -27,6 +28,7 @@ class Book extends Model
         'available_quantity' => 'integer' , 
         'price' => 'decimal:2' , 
         'borrow_days' => 'integer' , 
+        'pages'=>'integer' , 
     ];    
 
     // a book belong to one category 

@@ -16,9 +16,9 @@ class EnsureUserIsLibrarian
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->user()->role === 'librarian') {
+        if (!$request->user() || $request->user()->role !== 'librarian') {
             return response()?->json([
-                'message'=>'Forbiden: librarians only'
+                'message'=>'Forbidden: librarians only'
             ] , 403 ) ; 
         }
 

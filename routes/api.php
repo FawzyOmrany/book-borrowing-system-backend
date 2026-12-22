@@ -22,23 +22,9 @@ use App\Http\Controllers\FavoriteController ;
 
 //--------- not protected , so guest can use these endpoints -----------// 
 Route::post('/register', [AuthController::class , 'register']) ; 
-Route::post('/login' , [AuthController::class , 'login']) ; 
-Route::middleware('auth:sanctum')->post('/logout' , [AuthController::class, 'logout'] ) ; 
-Route::middleware('auth:sanctum')->get('/user' , [AuthController::class , 'userInfo' ] ) ; 
-
-// it should be put/patch but we use post for form data (avatar)
-Route::middleware('auth:sanctum')->post('/user' , [AuthController::class , 'updateUser']) ;
-Route::middleware('auth:sanctum')->post('/orders', [OrderController::class , 'store']);
-Route::middleware('auth:sanctum')->get('/orders',[OrderController::class , 'index']);
-Route::middleware('auth:sanctum')->get('/orders/{id}',[OrderController::class ,'show']);
-Route::middleware('auth:sanctum')->patch('/orders/{id}/status', [OrderController::class, 'updateStatus']);
-
-
-
+Route::post('/login' , [AuthController::class , 'login']) ;
 
 Route::get('/category' , [CategoryController::class , 'index' ]) ; 
-
-
 
 Route::get('/book' , [BookController::class , 'index']) ; 
 Route::get('/book/{id}' , [BookController::class , 'show']) ; 
@@ -53,6 +39,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/favorites', [FavoriteController::class, 'index']);
     Route::post('/favorites', [FavoriteController::class, 'store']);
     Route::delete('/favorites/{bookId}', [FavoriteController::class, 'destroy']);
+
+    Route::post('/orders', [OrderController::class , 'store']);
+    Route::get('/orders',[OrderController::class , 'index']);
+    Route::get('/orders/{id}',[OrderController::class ,'show']);
+    Route::patch('/orders/{id}/status', [OrderController::class, 'updateStatus']);
 });
 
 //----- only librarian --------- //
